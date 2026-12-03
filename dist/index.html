@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Protótipo acadêmico de banco digital com gestão financeira integrada.">
+  <title>FINTECH | Nova Transação</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body class="min-h-screen bg-[#F2F4F8] text-[#192D50] md:flex">
+
+  <!-- Navegação: faz parte desta única tela do projeto -->
+  <aside class="w-full bg-[#192D50] p-5 text-white md:min-h-screen md:w-52 md:shrink-0">
+    <header>
+      <p class="text-2xl font-extrabold tracking-tight">FINTECH</p>
+      <p class="mt-1 max-w-44 text-xs leading-4 text-slate-200">Sua vida financeira em um só lugar.</p>
+    </header>
+
+    <nav aria-label="Menu principal" class="mt-5 md:mt-12">
+      <ul class="flex flex-wrap gap-2 text-sm font-medium md:flex-col">
+        <li><button type="button" data-menu="Painel Financeiro" class="w-full cursor-pointer rounded-lg px-3 py-2.5 text-left transition hover:bg-[#294971] focus-visible:outline-2 focus-visible:outline-white">Painel Financeiro</button></li>
+        <li><a href="#nova-transacao" aria-current="page" class="block rounded-lg bg-[#294971] px-3 py-2.5 font-semibold outline-offset-2">Nova Transação</a></li>
+        <li><button type="button" data-menu="Movimentações" class="w-full cursor-pointer rounded-lg px-3 py-2.5 text-left transition hover:bg-[#294971] focus-visible:outline-2 focus-visible:outline-white">Movimentações</button></li>
+        <li><button type="button" data-menu="Dívidas" class="w-full cursor-pointer rounded-lg px-3 py-2.5 text-left transition hover:bg-[#294971] focus-visible:outline-2 focus-visible:outline-white">Dívidas</button></li>
+        <li><button type="button" data-menu="Metas Financeiras" class="w-full cursor-pointer rounded-lg px-3 py-2.5 text-left transition hover:bg-[#294971] focus-visible:outline-2 focus-visible:outline-white">Metas Financeiras</button></li>
+      </ul>
+    </nav>
+    <p class="mt-8 hidden border-t border-white/15 pt-4 text-xs text-slate-300 md:block">Protótipo acadêmico • FIAP</p>
+  </aside>
+
+  <main id="nova-transacao" class="min-w-0 flex-1 px-4 py-7 sm:px-8 lg:py-9">
+    <div class="mx-auto max-w-7xl">
+      <header>
+        <h1 class="text-2xl font-semibold tracking-tight sm:text-3xl">Nova Transação</h1>
+        <p class="mt-1 text-sm text-[#50617F]">Movimente sua conta. A gestão financeira é organizada automaticamente.</p>
+      </header>
+
+      <div class="mt-8 grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.9fr)_minmax(290px,1fr)]">
+        <!-- Uma única tela, com campos que mudam conforme a operação -->
+        <section aria-labelledby="titulo-formulario" class="min-w-0 rounded-xl border border-[#C6D6ED] bg-white p-5 shadow-sm sm:p-6">
+          <h2 id="titulo-formulario" class="text-lg font-bold">Dados da Transação</h2>
+
+          <form id="form-transacao" class="mt-6 space-y-5">
+            <fieldset>
+              <legend class="mb-2 text-sm font-semibold">Tipo de transação</legend>
+              <div class="flex flex-wrap gap-3">
+                <label class="cursor-pointer">
+                  <input class="peer sr-only" type="radio" name="tipo" value="entrada">
+                  <span class="inline-block min-w-32 rounded-lg border border-blue-200 bg-slate-50 px-5 py-2.5 text-center text-sm font-semibold peer-checked:border-[#2563EB] peer-checked:bg-[#2563EB] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400">Entrada</span>
+                </label>
+                <label class="cursor-pointer">
+                  <input class="peer sr-only" type="radio" name="tipo" value="saida" checked>
+                  <span class="inline-block min-w-32 rounded-lg border border-blue-200 bg-slate-50 px-5 py-2.5 text-center text-sm font-semibold peer-checked:border-[#2563EB] peer-checked:bg-[#2563EB] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-blue-400">Saída</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label for="operacao" class="mb-2 block text-sm font-semibold">O que você deseja fazer?</label>
+              <select id="operacao" name="operacao" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100"></select>
+            </div>
+
+            <div>
+              <label for="conta" id="label-conta" class="mb-2 block text-sm font-semibold">Conta de origem</label>
+              <select id="conta" name="conta" class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                <option value="corrente">Conta corrente •••• 1234</option>
+                <option value="poupanca">Conta poupança •••• 5678</option>
+              </select>
+            </div>
+
+            <!-- Campos exclusivos da operação Pix (saída) -->
+            <fieldset id="campos-pix" data-campos="pix" class="space-y-4">
+              <legend class="mb-2 text-sm font-bold text-[#192D50]">Dados do Pix</legend>
+              <div>
+                <label for="chave-pix" class="mb-2 block text-sm font-semibold">Chave Pix do destinatário</label>
+                <input id="chave-pix" name="chavePix" type="text" autocomplete="off" placeholder="CPF, CNPJ, telefone, e-mail ou chave aleatória" maxlength="100" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                <p class="mt-1 text-xs text-[#64748B]">Os dados do destinatário seriam conferidos pelo banco antes da confirmação.</p>
+              </div>
+            </fieldset>
+
+            <!-- Campos exclusivos de pagamento de boleto -->
+            <fieldset id="campos-boleto" data-campos="boleto" class="space-y-4" hidden disabled>
+              <legend class="mb-2 text-sm font-bold text-[#192D50]">Dados do boleto</legend>
+              <div>
+                <label for="linha-digitavel" class="mb-2 block text-sm font-semibold">Linha digitável ou código de barras</label>
+                <input id="linha-digitavel" name="linhaDigitavel" type="text" inputmode="numeric" autocomplete="off" placeholder="Digite ou cole o código do boleto" maxlength="65" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                <p class="mt-1 text-xs text-[#64748B]">Exemplo de interface: a autenticidade do boleto não será consultada.</p>
+              </div>
+            </fieldset>
+
+            <!-- Transferência bancária: conta própria ou de terceiros, mesmo banco ou outro banco -->
+            <fieldset id="campos-transferencia" data-campos="transferencia" class="space-y-4" hidden disabled>
+              <legend class="mb-2 text-sm font-bold text-[#192D50]">Dados da transferência bancária</legend>
+              <div>
+                <label for="modalidade-transferencia" class="mb-2 block text-sm font-semibold">Modalidade da transferência</label>
+                <select id="modalidade-transferencia" name="modalidadeTransferencia" class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                  <option value="ted">TED — para outra instituição</option>
+                  <option value="mesmo-banco">Transferência para conta da mesma instituição</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-5">
+                <div class="sm:col-span-3">
+                  <label for="banco-destino" class="mb-2 block text-sm font-semibold">Banco de destino (nome ou código)</label>
+                  <input id="banco-destino" name="bancoDestino" type="text" list="sugestoes-bancos" placeholder="Ex.: 001 — Banco do Brasil" maxlength="100" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                  <datalist id="sugestoes-bancos">
+                    <option value="001 — Banco do Brasil"></option>
+                    <option value="104 — Caixa Econômica Federal"></option>
+                    <option value="237 — Bradesco"></option>
+                    <option value="341 — Itaú Unibanco"></option>
+                    <option value="033 — Santander"></option>
+                  </datalist>
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="tipo-conta-destino" class="mb-2 block text-sm font-semibold">Tipo da conta de destino</label>
+                  <select id="tipo-conta-destino" name="tipoContaDestino" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                    <option value="corrente">Conta corrente</option>
+                    <option value="poupanca">Conta poupança</option>
+                    <option value="pagamento">Conta de pagamento</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-5">
+                <div class="sm:col-span-3">
+                  <label for="agencia-destino" class="mb-2 block text-sm font-semibold">Agência</label>
+                  <input id="agencia-destino" name="agenciaDestino" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 0001" maxlength="6" pattern="[0-9]{1,6}" title="Informe de 1 a 6 dígitos numéricos" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="digito-agencia" class="mb-2 block text-sm font-semibold">Dígito da agência (se houver)</label>
+                  <input id="digito-agencia" name="digitoAgencia" type="text" autocomplete="off" placeholder="Opcional" maxlength="2" class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-5">
+                <div class="sm:col-span-3">
+                  <label for="numero-conta-destino" class="mb-2 block text-sm font-semibold">Número da conta</label>
+                  <input id="numero-conta-destino" name="numeroContaDestino" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex.: 00123456" maxlength="20" pattern="[0-9]{1,20}" title="Informe somente os números da conta" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="digito-conta-destino" class="mb-2 block text-sm font-semibold">Dígito da conta</label>
+                  <input id="digito-conta-destino" name="digitoContaDestino" type="text" autocomplete="off" placeholder="Ex.: 9" maxlength="2" pattern="[0-9xX]{1,2}" title="Informe o dígito verificador da conta" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-5">
+                <div class="sm:col-span-3">
+                  <label for="titular-destino" class="mb-2 block text-sm font-semibold">Nome do titular / favorecido</label>
+                  <input id="titular-destino" name="titularDestino" type="text" autocomplete="off" placeholder="Nome completo ou razão social" maxlength="100" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="documento-destino" class="mb-2 block text-sm font-semibold">CPF ou CNPJ do favorecido</label>
+                  <input id="documento-destino" name="documentoDestino" type="text" inputmode="numeric" autocomplete="off" placeholder="Somente números" maxlength="18" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+                </div>
+              </div>
+              <p class="text-xs text-[#64748B]">Aceita contas próprias e de terceiros. Use somente dados fictícios nesta demonstração: não consultamos bancos nem executamos TED.</p>
+            </fieldset>
+
+            <!-- Fluxos de entrada: consulta/solicitação, não recebimento efetivo -->
+            <fieldset id="campos-receber-pix" data-campos="receber-pix" class="space-y-2" hidden disabled>
+              <legend class="mb-2 text-sm font-bold text-[#192D50]">Solicitar recebimento por Pix</legend>
+              <p class="text-sm text-[#50617F]">Chave Pix de exemplo:</p>
+              <p class="break-all rounded-lg border border-dashed border-[#C6D6ED] bg-[#F8FAFC] px-3 py-3 text-sm font-semibold">chave-demonstrativa@fintech.test</p>
+              <p class="text-xs text-[#64748B]">Chave fictícia. Não gera QR Code nem cobrança real.</p>
+            </fieldset>
+
+            <fieldset id="campos-dados-bancarios" data-campos="dados-bancarios" class="space-y-2" hidden disabled>
+              <legend class="mb-2 text-sm font-bold text-[#192D50]">Dados para receber transferência</legend>
+              <div class="rounded-lg border border-dashed border-[#C6D6ED] bg-[#F8FAFC] p-3 text-sm leading-7">
+                <p>Banco: FINTECH DEMO (fictício)</p>
+                <p>Agência: 0001</p>
+                <p id="dados-conta-recebimento">Conta corrente: •••• 1234</p>
+              </div>
+              <p class="text-xs text-[#64748B]">Informações ilustrativas: não representam uma conta existente.</p>
+            </fieldset>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-5">
+              <div class="sm:col-span-2">
+                <label for="valor" class="mb-2 block text-sm font-semibold">Valor (R$)</label>
+                <input id="valor" name="valor" type="number" inputmode="decimal" min="0.01" step="0.01" value="50.00" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+              </div>
+              <div id="grupo-data" class="sm:col-span-3">
+                <label for="data" id="label-data" class="mb-2 block text-sm font-semibold">Data da operação</label>
+                <input id="data" name="data" type="date" required class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+              </div>
+            </div>
+
+            <div>
+              <label for="descricao" class="mb-2 block text-sm font-semibold">Descrição ou mensagem (opcional)</label>
+              <input id="descricao" name="descricao" type="text" maxlength="150" placeholder="Ex.: pagamento do almoço" class="w-full rounded-lg border border-[#C6D6ED] bg-white px-3 py-3 text-sm outline-none placeholder:text-slate-400 focus:border-[#2563EB] focus:ring-2 focus:ring-blue-100">
+            </div>
+            <p class="rounded-lg bg-[#EFF6FF] p-3 text-xs leading-5 text-[#294971]">A categoria da movimentação será organizada no Painel Financeiro. Nesta entrega, mostramos somente a interface, sem processamento bancário.</p>
+
+            <p id="erro-formulario" role="alert" class="text-sm font-semibold text-red-700" hidden></p>
+            <div class="flex flex-col justify-end gap-3 sm:flex-row">
+              <button id="limpar" type="reset" class="w-full cursor-pointer rounded-lg border border-[#C6D6ED] bg-white px-5 py-3 text-sm font-semibold transition hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-[#2563EB] sm:w-auto">Limpar</button>
+              <button id="revisar" type="submit" class="w-full cursor-pointer rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-[#192D50] sm:w-auto">Revisar operação</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Resumo sincronizado com o formulário pelo JavaScript local -->
+        <section aria-labelledby="titulo-resumo" class="min-w-0 rounded-xl border border-[#C6D6ED] bg-white p-5 shadow-sm sm:p-6 xl:sticky xl:top-6">
+          <h2 id="titulo-resumo" class="text-lg font-bold">Resumo da Transação</h2>
+          <dl class="mt-6 space-y-4 text-sm">
+            <div class="grid grid-cols-2 gap-3"><dt class="text-[#50617F]">Tipo</dt><dd id="resumo-tipo" class="break-words font-semibold">Saída</dd></div>
+            <div class="grid grid-cols-2 gap-3"><dt class="text-[#50617F]">Operação</dt><dd id="resumo-operacao" class="break-words font-semibold">Enviar Pix</dd></div>
+            <div class="grid grid-cols-2 gap-3"><dt id="resumo-conta-titulo" class="text-[#50617F]">Conta de origem</dt><dd id="resumo-conta" class="break-words font-semibold">Conta corrente •••• 1234</dd></div>
+            <div class="space-y-2"><dt id="resumo-destino-titulo" class="text-[#50617F]">Destinatário</dt><dd id="resumo-destino" class="whitespace-pre-line break-words rounded-lg bg-[#F8FAFC] p-3 font-semibold">Não informado</dd></div>
+            <div id="linha-resumo-data" class="grid grid-cols-2 gap-3"><dt class="text-[#50617F]">Data</dt><dd id="resumo-data" class="font-semibold">—</dd></div>
+            <div class="grid grid-cols-2 gap-3"><dt class="text-[#50617F]">Descrição</dt><dd id="resumo-descricao" class="break-words font-semibold">Não informada</dd></div>
+          </dl>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#C6D6ED] pt-5">
+            <span class="text-base font-bold">Valor</span>
+            <strong id="resumo-valor" class="text-xl font-bold text-red-600">R$ 50,00</strong>
+          </div>
+          <p class="mt-5 rounded-lg bg-[#F8FAFC] p-3 text-xs leading-5 text-[#64748B]">Prévia demonstrativa. Nenhum Pix, boleto ou transferência será executado.</p>
+        </section>
+      </div>
+      <footer class="mt-6 text-xs text-[#64748B]">Projeto acadêmico FIAP • Uma única tela • HTML, Tailwind CSS e JavaScript</footer>
+    </div>
+  </main>
+
+  <!-- Janela nativa HTML para avisos e revisão; não envia operações -->
+  <dialog id="dialogo" aria-labelledby="dialogo-titulo" class="m-auto w-[min(92vw,32rem)] rounded-2xl border border-[#C6D6ED] bg-white p-0 text-[#192D50] shadow-xl backdrop:bg-slate-950/60">
+    <div class="p-6">
+      <h2 id="dialogo-titulo" class="text-xl font-bold">Revisão</h2>
+      <p id="dialogo-texto" class="mt-3 whitespace-pre-line break-words text-sm leading-7 text-[#50617F]"></p>
+      <p class="mt-4 rounded-lg bg-[#EFF6FF] p-3 text-xs text-[#294971]">Ambiente de demonstração: esta tela não movimenta dinheiro.</p>
+      <form method="dialog" class="mt-5 text-right">
+        <button type="submit" class="cursor-pointer rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">Fechar</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>
